@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.1
+
+[libraries]
+linux.debug.x86_64   = "res://bin/libpainty_utils.so"
+linux.release.x86_64 = "res://bin/libpainty_utils.so"
+windows.debug.x86_64   = "res://bin/painty_utils.dll"
+windows.release.x86_64 = "res://bin/painty_utils.dll"
+macos.debug   = "res://bin/libpainty_utils.dylib"
+macos.release = "res://bin/libpainty_utils.dylib"

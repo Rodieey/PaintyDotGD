@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bm5yvxgaosc3a"]
+
+[ext_resource type="Script" uid="uid://dhq6y3yfyj6hl" path="res://Scripts/save_file_dialog.gd" id="1_kcwje"]
+
+[node name="SaveFileDialog" type="FileDialog" unique_id=619744362]
+oversampling_override = 1.0
+initial_position = 2
+size = Vector2i(900, 600)
+access = 2
+filters = PackedStringArray("*.png ; PNG Images")
+script = ExtResource("1_kcwje")
+
+[connection signal="canceled" from="." to="." method="_on_canceled"]
+[connection signal="confirmed" from="." to="." method="_on_confirmed"]

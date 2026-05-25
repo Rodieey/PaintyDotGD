@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dlcfp83pcxq0x"]
+
+[ext_resource type="Shader" uid="uid://rnsd7kqj4eu1" path="res://Shaders/selection_dashed_lines.gdshader" id="1_vhnj3"]
+
+[resource]
+shader = ExtResource("1_vhnj3")
+shader_parameter/line_width = 1.0
+shader_parameter/dash_length = 5.0
+shader_parameter/dash_gap = 5.0
+shader_parameter/dash_speed = 10.0
+shader_parameter/line_color = Color(1, 1, 1, 1)

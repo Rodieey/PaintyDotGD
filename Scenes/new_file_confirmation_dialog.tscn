@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://crglbbm78oab4"]
+
+[ext_resource type="Script" uid="uid://cns2p4sms5hsu" path="res://Scripts/new_file_confirmation_dialog.gd" id="1_fnbuy"]
+
+[node name="NewFileConfirmationDialog" type="ConfirmationDialog" unique_id=1433807344]
+oversampling_override = 1.0
+title = "New File"
+initial_position = 1
+size = Vector2i(200, 123)
+visible = true
+script = ExtResource("1_fnbuy")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=328760726]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1547754792]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1576573833]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2084239703]
+layout_mode = 2
+text = "Width:"
+
+[node name="WidthSpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=296548398]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 90000.0
+value = 100.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=305090657]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1213761672]
+layout_mode = 2
+text = "Height:"
+
+[node name="HeightSpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=818343629]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 90000.0
+value = 100.0
+
+[connection signal="canceled" from="." to="." method="_on_canceled"]
+[connection signal="confirmed" from="." to="." method="_on_confirmed"]

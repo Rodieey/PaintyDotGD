@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://f7soy6krw4cy"]
+
+[ext_resource type="Script" uid="uid://b01d62t13jrdl" path="res://Scripts/colors.gd" id="1_jpeso"]
+
+[node name="Colors" type="Window" unique_id=1383093476]
+transparent_bg = true
+oversampling_override = 1.0
+title = "Colors"
+size = Vector2i(298, 406)
+wrap_controls = true
+transparent = true
+unfocusable = true
+keep_title_visible = true
+script = ExtResource("1_jpeso")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1641623091]
+custom_minimum_size = Vector2(194.325, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1410640432]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=805080151]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1191064342]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="SecondColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Control" unique_id=1199249716]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 60.0
+
+[node name="ReferenceRect" type="ReferenceRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Control/SecondColorRect" unique_id=1327195026]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+border_color = Color(1, 1, 1, 1)
+editor_only = false
+
+[node name="CurrentColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Control" unique_id=12066016]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Control/CurrentColorRect" unique_id=75724099]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 41.0
+offset_bottom = 41.0
+border_color = Color(1, 1, 1, 1)
+editor_only = false
+
+[node name="SwitchToSecondColorButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Control" unique_id=2009367080]
+layout_mode = 0
+offset_left = 41.0
+offset_top = -6.0
+offset_right = 59.0
+offset_bottom = 25.0
+text = "⇆"
+flat = true
+
+[node name="ColorPicker" type="ColorPicker" parent="MarginContainer/VBoxContainer" unique_id=1094053309]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+picker_shape = 2
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Control/SwitchToSecondColorButton" to="." method="_on_switch_to_second_color_button_pressed"]
+[connection signal="color_changed" from="MarginContainer/VBoxContainer/ColorPicker" to="." method="_on_color_picker_color_changed"]
