@@ -3,6 +3,8 @@ extends Node
 class_name Tool
 
 signal put_pixel_on_pos(pos: Vector2i)
+signal remove_pixel_on_pos(pos: Vector2i)
+signal change_pixel_alpha_on_pos(pos: Vector2i, alpha: float)
 signal add_to_camera_position(value: Vector2)
 signal update_canvas_texture
 
@@ -49,6 +51,12 @@ func _get_image_size() -> Vector2i:
 func _put_pixel_on_canvas(pixel_pos: Vector2i) -> void:
 	put_pixel_on_pos.emit(pixel_pos)
 
+func _remove_pixel_on_canvas(pixel_pos: Vector2i) -> void:
+	remove_pixel_on_pos.emit(pixel_pos)
+
+func _change_pixel_alpha_on_canvas(pixel_pos: Vector2i, alpha: float) -> void:
+	change_pixel_alpha_on_pos.emit(pixel_pos, alpha)
+
 func _add_to_camera_position(value: Vector2) -> void:
 	add_to_camera_position.emit(value)
 
@@ -57,3 +65,10 @@ func _update_canvas_texture() -> void:
 
 func _get_current_layer() -> TextureRect:
 	return get_tree().get_first_node_in_group("Painter").get_current_layer()
+
+func _add_tool_option(option: Control) -> void:
+	%ToolButtonsContainer.add_child(option)
+
+func _remove_tool_options() -> void:
+	for i in %ToolButtonsContainer.get_children():
+		i.queue_free()

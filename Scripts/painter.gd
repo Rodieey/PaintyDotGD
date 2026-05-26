@@ -33,14 +33,21 @@ func _ready() -> void:
 			i._init_tool()
 			
 			i.put_pixel_on_pos.connect(put_pixel)
+			i.remove_pixel_on_pos.connect(remove_pixel)
+			i.change_pixel_alpha_on_pos.connect(change_pixel_alpha)
 			i.update_canvas_texture.connect(update_canvas_texture)
 			i.add_to_camera_position.connect(add_to_camera_position)
 			
 			add_tool_button(i)
-			switch_tool(tools.size() - 1)
+	switch_tool(tools.size() - 1)
 	
 	await get_tree().process_frame # TODO: fix this shit
 	$"../Tools".size = %ToolButtonContainer.size
+	
+	var window_size: Vector2i = DisplayServer.window_get_size()
+	%Tools.position = Vector2i(50,50)
+	%Layers.position = window_size - Vector2i(50,50) - %Layers.size
+	%Colors.position = Vector2i(50, window_size.y - 10 - %Colors.size.y)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -191,6 +198,31 @@ func put_pixel(pos: Vector2) -> void:
 		return
 	
 	updated_image.set_pixelv(pos, brush_color)
+
+func remove_pixel(pos: Vector2) -> void:
+	if updated_image == null:
+		updated_image = get_current_layer().texture.get_image()
+	
+	if pos.x < 0 or pos.x >= image_size.x or \
+		pos.y < 0 or pos.y >= image_size.y:
+		return
+	if selection_overlay.has_selection and !selection_overlay.is_selected(pos):
+		return
+	
+	updated_image.set_pixelv(pos, Color.TRANSPARENT)
+
+func change_pixel_alpha(pos: Vector2, alpha: float) -> void:
+	if updated_image == null:
+		updated_image = get_current_layer().texture.get_image()
+	
+	if pos.x < 0 or pos.x >= image_size.x or \
+		pos.y < 0 or pos.y >= image_size.y:
+		return
+	if selection_overlay.has_selection and !selection_overlay.is_selected(pos):
+		return
+	var cur_color := updated_image.get_pixelv(pos)
+	if cur_color.a <= 0: return
+	updated_image.set_pixelv(pos, Color(cur_color.r, cur_color.g, cur_color.b, minf(cur_color.a, alpha)))
 
 func update_canvas_texture() -> void:
 	if updated_image == null: return

@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://hkadqqbe32if" path="res://Scripts/Tools/rect_select.gd" id="7_b3802"]
 [ext_resource type="Script" uid="uid://bgd6stoolsp5f" path="res://Scripts/Tools/lasso_select.gd" id="8_fevyy"]
 [ext_resource type="Script" uid="uid://fm4d2cuypdxi" path="res://Scripts/Tools/elipse_select.gd" id="9_hibaj"]
+[ext_resource type="Script" uid="uid://dq4p4prthascl" path="res://Scripts/Tools/eraser.gd" id="10_k12tt"]
 [ext_resource type="Script" uid="uid://cf8mmgcm6xt54" path="res://Scripts/Tools/move_selected.gd" id="10_pdsj5"]
 [ext_resource type="Script" uid="uid://bhptpdo0l8m23" path="res://Scripts/Tools/move_selection.gd" id="11_ee4r6"]
 [ext_resource type="Script" uid="uid://c0xkjbmr1hf6y" path="res://Scripts/selection_overlay.gd" id="12_gt3je"]
@@ -46,21 +47,28 @@ grow_vertical = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=640954298]
 
-[node name="MenuBar" type="MenuBar" parent="CanvasLayer" unique_id=1567183228]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1929205503]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="MenuBar" type="MenuBar" parent="CanvasLayer/VBoxContainer" unique_id=1567183228]
+layout_mode = 2
 mouse_filter = 1
 
-[node name="File" type="PopupMenu" parent="CanvasLayer/MenuBar" unique_id=1615743539]
+[node name="File" type="PopupMenu" parent="CanvasLayer/VBoxContainer/MenuBar" unique_id=1615743539]
 oversampling_override = 1.0
 item_count = 2
 item_0/text = "New"
 item_0/id = 0
 item_1/text = "Save"
 item_1/id = 1
+
+[node name="ToolButtonsContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1472203184]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="NewFileConfirmationDialog" parent="CanvasLayer" unique_id=1433807344 instance=ExtResource("2_jkdf5")]
 unique_name_in_owner = true
@@ -69,11 +77,37 @@ visible = false
 [node name="SaveFileDialog" parent="CanvasLayer" unique_id=619744362 instance=ExtResource("3_wsu2k")]
 unique_name_in_owner = true
 
+[node name="Tools" type="Window" parent="." unique_id=1095110275]
+unique_name_in_owner = true
+transparent_bg = true
+oversampling_override = 1.0
+title = "Tools"
+position = Vector2i(31, 72)
+transparent = true
+unfocusable = true
+keep_title_visible = true
+
+[node name="ToolButtonContainer" type="VBoxContainer" parent="Tools" unique_id=1779872601]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -68.0
+offset_right = 49.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_fdnlq")
+
 [node name="Layers" type="Window" parent="." unique_id=1486953221]
+unique_name_in_owner = true
 transparent_bg = true
 oversampling_override = 1.0
 title = "Layers"
-position = Vector2i(1021, 409)
+position = Vector2i(417, 409)
 size = Vector2i(200, 200)
 transparent = true
 unfocusable = true
@@ -110,31 +144,8 @@ text = "Add Layer"
 layout_mode = 2
 text = "Delete Layer"
 
-[node name="Tools" type="Window" parent="." unique_id=1095110275]
-transparent_bg = true
-oversampling_override = 1.0
-title = "Tools"
-position = Vector2i(31, 72)
-transparent = true
-unfocusable = true
-keep_title_visible = true
-
-[node name="ToolButtonContainer" type="VBoxContainer" parent="Tools" unique_id=1779872601]
-unique_name_in_owner = true
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -49.0
-offset_top = -68.0
-offset_right = 49.0
-offset_bottom = 68.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_fdnlq")
-
 [node name="Colors" parent="." unique_id=1383093476 instance=ExtResource("5_wsu2k")]
+unique_name_in_owner = true
 position = Vector2i(27, 233)
 
 [node name="Painter" type="Node" parent="." unique_id=1846284446 node_paths=PackedStringArray("selection_overlay", "camera") groups=["Painter"]]
@@ -151,6 +162,9 @@ script = ExtResource("5_k12tt")
 
 [node name="PencilTool" type="Node" parent="Painter" unique_id=1089016843]
 script = ExtResource("6_h1bgf")
+
+[node name="EraserTool" type="Node" parent="Painter" unique_id=1128499953]
+script = ExtResource("10_k12tt")
 
 [node name="RectSelectTool" type="Node" parent="Painter" unique_id=1059907329]
 script = ExtResource("7_b3802")
@@ -174,6 +188,6 @@ material = ExtResource("1_6iyac")
 script = ExtResource("12_gt3je")
 painter = NodePath("../Painter")
 
-[connection signal="index_pressed" from="CanvasLayer/MenuBar/File" to="Painter" method="_on_file_index_pressed"]
+[connection signal="index_pressed" from="CanvasLayer/VBoxContainer/MenuBar/File" to="Painter" method="_on_file_index_pressed"]
 [connection signal="pressed" from="Layers/VBoxContainer/HBoxContainer/AddLayerButton" to="Painter" method="add_layer"]
 [connection signal="pressed" from="Layers/VBoxContainer/HBoxContainer/DeleteLayerButton" to="Painter" method="delete_current_layer"]
