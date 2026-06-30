@@ -106,6 +106,97 @@ impl PaintyUtils {
         }
         PackedByteArray::from(rgba.as_slice())
     }
+
+    #[func]
+    fn get_erased_line_image_data(
+        image_data: PackedByteArray,
+        img_w: i32,
+        img_h: i32,
+        start_x: f32,
+        start_y: f32,
+        end_x: f32,
+        end_y: f32,
+        radius: i32,
+        hardness: f32,
+        selection_mask: PackedByteArray,
+    ) -> PackedByteArray {
+        let w = img_w as usize;
+        let r = radius as f32;
+        let hard_radius = hardness * r;
+        let sigma = (r - hard_radius) / 3.0;
+
+        let mut data = image_data.to_vec();
+
+        let mask = selection_mask.as_slice();
+        let has_selection = mask.iter().any(|&b| b != 0);
+
+        let dx = end_x - start_x;
+        let dy = end_y - start_y;
+        let d = (dx * dx + dy * dy).sqrt();
+
+        let step = (r * 0.25).max(0.5);
+        let mut i = 0.0;
+
+        loop {
+            let lerp_fraction = if d == 0.0 { 1.0 } else { (i / d).min(1.0) };
+            let cx = start_x + dx * lerp_fraction;
+            let cy = start_y + dy * lerp_fraction;
+
+            if cx + r < 0.0 || cx - r >= img_w as f32 || cy + r < 0.0 || cy - r >= img_h as f32 {
+                if i >= d || d == 0.0 {
+                    break;
+                }
+                i += step;
+                continue;
+            }
+
+            let x_start = ((cx - r).floor() as i32).max(0) as usize;
+            let x_end = ((cx + r).ceil() as i32).min(img_w - 1) as usize;
+            let y_start = ((cy - r).floor() as i32).max(0) as usize;
+            let y_end = ((cy + r).ceil() as i32).min(img_h - 1) as usize;
+
+            for y in y_start..=y_end {
+                for x in x_start..=x_end {
+                    if has_selection && mask[y * w + x] == 0 {
+                        continue;
+                    }
+
+                    let dist = (((x as f32 - cx) * (x as f32 - cx))
+                        + ((y as f32 - cy) * (y as f32 - cy)))
+                        .sqrt();
+
+                    if dist > r {
+                        continue;
+                    }
+
+                    let erase_alpha = if hardness >= 1.0 {
+                        1.0f32
+                    } else if dist <= hard_radius {
+                        1.0f32
+                    } else {
+                        let diff = dist - hard_radius;
+                        (-(diff * diff) / (2.0 * sigma * sigma)).exp()
+                    };
+
+                    let idx = (y * w + x) * 4;
+                    if data[idx + 3] == 0 {
+                        continue;
+                    }
+
+                    let cur_alpha = data[idx + 3] as f32 / 255.0;
+                    let new_alpha = cur_alpha.min(1.0 - erase_alpha);
+                    data[idx + 3] = (new_alpha * 255.0) as u8;
+                }
+            }
+
+            if i >= d || d == 0.0 {
+                break;
+            }
+            i += step;
+        }
+
+        PackedByteArray::from(data.as_slice())
+    }
 }
 
 #[derive(GodotClass)]
@@ -220,6 +311,11 @@ impl SelectionMap {
             }
         }
         PackedByteArray::from(rgba.as_slice())
+    }
+
+    #[func]
+    fn get_bytes(&self) -> PackedByteArray {
+        PackedByteArray::from(self.bytes.as_slice())
     }
 
     #[func]
